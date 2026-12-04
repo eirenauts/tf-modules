@@ -1,6 +1,6 @@
 provider "scaleway" {
-  access_key = var.scaleway.access_key_enc
-  secret_key = var.scaleway.secret_key_enc
+  access_key = var.scaleway.access_key
+  secret_key = var.scaleway.secret_key
   project_id = var.scaleway.project_id
   zone       = var.scaleway.zone
   region     = var.scaleway.region

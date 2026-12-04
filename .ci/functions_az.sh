@@ -14,11 +14,11 @@ function azure_cli_login() {
 }
 
 function get_az_ad_application_name() {
-    if [[ ! -e ./terraform.auto.tfvars.enc.json ]]; then
-        echo "Unexpectedly missing terraform.auto.tfvars.enc.json file" >/dev/stderr
+    if [[ ! -e ./terraform.auto.tfvars.json ]]; then
+        echo "Unexpectedly missing terraform.auto.tfvars.json file" >/dev/stderr
         exit 1
     fi
-    jq -r '.azure.az_ad_application_name' <terraform.auto.tfvars.enc.json
+    jq -r '.azure.az_ad_application_name' <terraform.auto.tfvars.json
 }
 
 function get_azure_client_id() {
@@ -31,10 +31,10 @@ function get_azure_client_id() {
 function get_azure_client_secret() {
     if [[ ! -e ./terraform.auto.tfvars.json ]]; then
         echo "Unexpectedly missing terraform.auto.tfvars.json file" >/dev/stderr
-        echo "Ensure that the terraform.auto.tfvars.enc.json file has been decrypted"
+        echo "Ensure that the terraform.auto.tfvars.json file exists"
         exit 1
     fi
-    jq -r .azure.client_secret_enc <terraform.auto.tfvars.json
+    jq -r .azure.client_secret <terraform.auto.tfvars.json
 }
 
 function generate_sas_key() {
@@ -63,15 +63,15 @@ function generate_sas_key() {
 }
 
 function get_sas_token() {
-    local tf_decrypted_file="${1}"
+    local tf_vars_file="${1}"
     local subscription_id
 
-    if [[ -z "${tf_decrypted_file}" ]]; then
-        tf_decrypted_file=terraform.auto.tfvars.json
+    if [[ -z "${tf_vars_file}" ]]; then
+        tf_vars_file=terraform.auto.tfvars.json
     fi
 
-    subscription_id="$(jq -r .azure.subscription_id <"${tf_decrypted_file}")"
-    storage_account_name="$(jq -r .terraform_backend.storage_account_name <"${tf_decrypted_file}")"
+    subscription_id="$(jq -r .azure.subscription_id <"${tf_vars_file}")"
+    storage_account_name="$(jq -r .terraform_backend.storage_account_name <"${tf_vars_file}")"
 
     generate_sas_key "${subscription_id}" "${storage_account_name}"
 }
