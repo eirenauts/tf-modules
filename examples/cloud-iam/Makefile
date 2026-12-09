@@ -1,13 +1,9 @@
 SHELL := /bin/bash
 GIT_ROOT_DIR := $(shell git rev-parse --show-toplevel)
-ENCRYPTED_FILE := terraform.auto.tfvars.enc.json
-ENCRYPTED_FILE_PATH := $(CURDIR)/$(ENCRYPTED_FILE)
-DECRYPTED_FILE := terraform.auto.tfvars.json
-DECRYPTED_FILE_PATH := $(CURDIR)/$(DECRYPTED_FILE)
+TFVARS_FILE := terraform.auto.tfvars.json
+TFVARS_FILE_PATH := $(CURDIR)/$(TFVARS_FILE)
 
 .PHONY: \
-	sops_decrypt \
-	sops_encrypt \
 	init_local_backend \
 	init_az_backend \
 	upgrade_local_backend \
@@ -15,15 +11,6 @@ DECRYPTED_FILE_PATH := $(CURDIR)/$(DECRYPTED_FILE)
 	plan \
 	apply
 
-sops_decrypt:
-	@echo "Commencing decrpytion of $(ENCRYPTED_FILE_PATH)"
-	@echo $(GIT_ROOT_DIR)
-	@$(GIT_ROOT_DIR)/.ci/exec_functions.sh terraform_decrypt ".sops_pgp_fingerprint"
-
-sops_encrypt:
-	@echo "Commencing encrpytion of $(CURDIR)/$(ENCRYPTED_FILE)"
-	@echo $(GIT_ROOT_DIR)
-	@$(GIT_ROOT_DIR)/.ci/exec_functions.sh terraform_encrypt ".sops_pgp_fingerprint"
 
 init_local_backend:
 	rm -rf .terraform

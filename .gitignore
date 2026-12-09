@@ -12,3 +12,6 @@ node_modules/*
 *.bkp
 *.dtmp
 examples/**/*.lock.hcl
+# Normally ignore terraform.auto.tfvars.json, allowing here
+# for illustrative purposes. Secrets redacted.
+!examples/**/terraform.auto.tfvars.json

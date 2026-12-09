@@ -8,8 +8,8 @@ variable "azure" {
 
 variable "scaleway" {
   type = object({
-    access_key_enc  = string
-    secret_key_enc  = string
+    access_key      = string
+    secret_key      = string
     organization_id = string
     project_id      = string
     region          = string
@@ -26,11 +26,6 @@ variable "terraform_backend" {
     storage_container_key  = string
   })
   description = "Settings for the terraform backend"
-}
-
-variable "sops_pgp_fingerprint" {
-  type        = string
-  description = "fingerprint of the sops key"
 }
 
 variable "global_tags" {

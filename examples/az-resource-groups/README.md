@@ -20,11 +20,8 @@ make init_az_backend
 ## Set the terraform variables
 
 The variables in `terraform.auto.tfvars.json` need to be set.
-The file `terraform.auto.tfvars.enc.json` can be used as a template.
-In fact, the entire configuration is determined by filling in the
-`terraform.auto.tfvars.json` file and it's a good example of the
-benefits of terraform. `terraform.auto.tfvars.json` must always be
-ignored by source control (git).
+The file should be ignored from source control. A redacted sample
+included here for illustration purposes.
 
 ## Plan the resources
 

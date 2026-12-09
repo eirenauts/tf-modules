@@ -4,7 +4,7 @@ module "scw_ssh_keys" {
   //  source = "../../tf-modules/modules/scw-ssh-key"
 
   for_each    = var.scw_ssh_keys
-  scw_ssh_key = merge(each.value, { public_key = each.value.public_key_enc })
+  scw_ssh_key = merge(each.value, { public_key = each.value.public_key })
 }
 
 // Create Azure Service Principals

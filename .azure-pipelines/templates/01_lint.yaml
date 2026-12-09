@@ -25,5 +25,5 @@ stages:
               noRc: true
               script: |
                 set -e
-                source "${HOME}/.asdf/asdf.sh"
+                export PATH="$HOME/.asdf/shims:$PATH"
                 make lint

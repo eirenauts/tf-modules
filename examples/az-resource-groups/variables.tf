@@ -15,11 +15,6 @@ variable "terraform_backend" {
   description = "Settings for the tofu backend"
 }
 
-variable "sops_pgp_fingerprint" {
-  type        = string
-  description = "fingerprint of the sops key"
-}
-
 variable "global_tags" {
   type = object({
     environment  = string

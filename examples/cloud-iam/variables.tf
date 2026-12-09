@@ -8,8 +8,8 @@ variable "azure" {
 
 variable "scaleway" {
   type = object({
-    access_key_enc  = string
-    secret_key_enc  = string
+    access_key      = string
+    secret_key      = string
     organization_id = string
     project_id      = string
     region          = string
@@ -28,11 +28,6 @@ variable "terraform_backend" {
   description = "Settings for the terraform backend"
 }
 
-variable "sops_pgp_fingerprint" {
-  type        = string
-  description = "fingerprint of the sops key"
-}
-
 variable "global_tags" {
   type = object({
     environment  = string
@@ -47,10 +42,10 @@ variable "global_tags" {
 
 variable "scw_ssh_keys" {
   type = map(object({
-    name           = string
-    public_key_enc = string
-    project_id     = string
-    disabled       = bool
+    name       = string
+    public_key = string
+    project_id = string
+    disabled   = bool
   }))
   description = "SSH public key to enable access to Scaleway VMS"
 }
@@ -155,4 +150,3 @@ variable "az_scw_iam_secrets" {
     expiry_day     = number
   }))
 }
-
